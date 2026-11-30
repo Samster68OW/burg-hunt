@@ -50,6 +50,23 @@ const monthNames = [
 
 
 
+// Setup Store
+function setupStore() {
+
+    // Loop through store and add stuff TODO
+        let display = `<center>`
+        for (var a=0; a<currentStoreOfferings.length; a++) {
+            display += `<div class='store-class' onclick='buyStoreItem(${a});'>${generateStoreItem(a)}</div>`;
+            display += `${storeItemData[currentStoreOfferings[a].storeItemID].name}<br>
+                    ${currentStoreOfferings[a].coins} ${emojiInsert('coin')}`
+        }
+        display += `</center>`
+        $('#store-section').html(display);
+
+};
+
+
+
 
 
 
@@ -122,7 +139,7 @@ function revealStoreItem(itemNum, itemOutput) {
         $('#item-drop-zone').fadeOut(0);
 
     let isNew = '';
-    if (player.cardCollection[itemOutput[0]] === 1) isNew = 'NEW!';
+    if (player.cardCollection[itemOutput[itemNum]] === 1) isNew = 'NEW!';
 
     switch (storeItemData[itemNum].type) {
         case 'booster':

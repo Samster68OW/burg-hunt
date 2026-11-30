@@ -9,7 +9,6 @@ function generateCard(cardNum, amountTag) {
         let amountDiv = ``;
         if (amountTag === true && player.cardCollection[cardNum] > 1) {
             amountDiv = `<div class='card-amount'>${player.cardCollection[cardNum]}</div>`;
-            console.log('yep');
         }
     
     let display = `
@@ -21,7 +20,7 @@ function generateCard(cardNum, amountTag) {
                 "></div>
             <div class="card-frame">
                 <div class="card-element" style="background-image:url('images/card_detail/${cardData[cardNum].element}.png')"></div>
-                <div class="card-number">${cardData[cardNum].stat.toString()}</div>
+                <div class="card-number">${cardData[cardNum].id.toString()}</div>
             </div>
             <div class="card-little-info">${findCardSet(cardNum)}</div>
             ${amountDiv}
@@ -63,7 +62,7 @@ function generateStoreItem(itemNum) {
             </tr>
             <tr>
                 <td class='pack-main-body'>
-                    Featured<br>Penguins
+                    ${storeItemData[itemNum].name}
                 </td>
             </tr>
         </table>

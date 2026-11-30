@@ -4,10 +4,10 @@
 
 const rarityData = [
     "P", // Promo = 0
-    "$", // Common = 1
-    "$$", // Uncommon = 2
-    "$$$", // Rare = 3
-    "*" // Legendary = 4
+    "C", // Common = 1
+    "R", // Rare = 2
+    "UR", // Ultra Rare = 3
+    "L" // Legendary = 4
 ];
 
 
@@ -18,53 +18,148 @@ const rarityData = [
 
 const cardData = [
     {
-        id: 0, displayName: "Promo Card", element: "Water", stat: 4, rarity: 0, artist: "Neflil",
+        id: 0, displayName: "Fret", type: "character", element: "Water", rarity: 0, artist: "Neflil",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `blah blah text`
+        flavorText: `TODO`
     },
     {
-        id: 1, displayName: "Hiury", element: "Fire", stat: 4, rarity: 3, artist: "samuel",
+        id: 1, displayName: "Hiury", type: "character", element: "Fire", rarity: 3, artist: "samuel",
         background: {x: -50, y: 0, size: 500},
         flavorText: `Zero Nation's February 2026 Featured Penguin`
     },
     {
-        id: 2, displayName: "Ishy", element: "Water", stat: 4, rarity: 3, artist: "samuel",
+        id: 2, displayName: "Ishy", type: "character", element: "Water", rarity: 3, artist: "samuel",
         background: {x: 0, y: 0, size: 400},
         flavorText: `Zero Nation's April 2026 Featured Penguin`
     },
     {
-        id: 3, displayName: "Vesperr", element: "Snow", stat: 4, rarity: 3, artist: "samuel",
+        id: 3, displayName: "Vesperr", type: "character", element: "Snow", rarity: 3, artist: "samuel",
         background: {x: 0, y: 0, size: 420},
         flavorText: `Zero Nation's November 2026 Featured Penguin`
     },
     {
-        id: 4, displayName: "Card 4", element: "Fire", stat: 4, rarity: 1, artist: "None",
+        id: 4, displayName: "Coffee Barista", type: "character", element: "Water", rarity: 1, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
     },
     {
-        id: 5, displayName: "Card 5", element: "Water", stat: 4, rarity: 1, artist: "None",
+        id: 5, displayName: "Pizza Chef", type: "character", element: "Fire", rarity: 1, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
     },
     {
-        id: 6, displayName: "Card 6", element: "Snow", stat: 4, rarity: 1, artist: "None",
+        id: 6, displayName: "Construction Worker", type: "character", element: "Snow", rarity: 1, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
     },
     {
-        id: 7, displayName: "Card 7", element: "Fire", stat: 4, rarity: 1, artist: "None",
+        id: 7, displayName: "Fisherman", type: "character", element: "Water", rarity: 1, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
     },
     {
-        id: 8, displayName: "Card 8", element: "Water", stat: 4, rarity: 1, artist: "None",
+        id: 8, displayName: "Tour Guide", type: "character", element: "Shadow", rarity: 3, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
     },
     {
-        id: 9, displayName: "Card 9", element: "Snow", stat: 4, rarity: 1, artist: "None",
+        id: 9, displayName: "Fire Ninja", type: "character", element: "Fire", rarity: 2, artist: "None",
         background: {x: 0, y: 0, size: 350},
-        flavorText: `Placeholder Text`
+        flavorText: `TODO`
+    },
+    {
+        id: 10, displayName: "Snow Ninja", type: "character", element: "Snow", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 11, displayName: "Water Ninja", type: "character", element: "Water", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 12, displayName: "Blue Viking Helmet", type: "item", element: "Water", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 13, displayName: "Jetpack", type: "item", element: "Fire", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 14, displayName: "Cream Soda", type: "item", element: "Water", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 15, displayName: "Hot Sauce", type: "item", element: "Fire", rarity: 1, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 16, displayName: "Snow Ball", type: "item", element: "Snow", rarity: 1, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 17, displayName: "Friendship Bracelet", type: "item", element: "Snow", rarity: 4, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 18, displayName: "Slice of Pizza", type: "item", element: "Fire", rarity: 1, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 19, displayName: "Cup of Coffee", type: "item", element: "Water", rarity: 1, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 20, displayName: "Samster68", type: "character", element: "Water", rarity: 4, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 21, displayName: "samuel", type: "character", element: "Shadow", rarity: 4, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 22, displayName: "Unnamed Player 1", type: "character", element: "Water", rarity: 3, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 23, displayName: "Unnamed Player 2", type: "character", element: "Snow", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 24, displayName: "Artist 1", type: "character", element: "Snow", rarity: 3, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 25, displayName: "Artist 2", type: "character", element: "Water", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 26, displayName: "Artist 3", type: "character", element: "Fire", rarity: 2, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 27, displayName: "Sensei", type: "character", element: "Shadow", rarity: 4, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
+    },
+    {
+        id: 28, displayName: "Burg", type: "character", element: "Water", rarity: 4, artist: "None",
+        background: {x: 0, y: 0, size: 350},
+        flavorText: `TODO`
     }
 ];
