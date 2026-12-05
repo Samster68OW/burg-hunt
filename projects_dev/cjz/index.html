@@ -57,7 +57,14 @@
 
 
       <div id="main-menu" class="main-page" hidden>
-        <div id="profile-mini"></div>
+        <div id="left-profile-mini">
+          <div id="profile-mini-circle"></div>
+          <div id="profile-mini-bar"></div>
+        </div>
+        <div id="right-profile-mini">
+          <div id="profile-mini-right-bar"></div>
+          <div id="settings-button" onclick="openPopupPage('settings');"></div>
+        </div>
 
         <!-- Home Page -->
         <div id="home-page" class="main-menu-page" hidden>
@@ -181,8 +188,21 @@
 
 
 
-      <div id="campaign-page" class="main-page">
-
+      <div id="popup-page" class="main-page" hidden>
+        <div id="popup-settings" class="popup-group" hidden>
+          <div class="popup-box">
+            <div class="close-butt" onclick="closePopupPage();"></div>
+            <h1>Settings</h1>
+            No settings have been created yet.
+          </div>
+        </div>
+        <div id="popup-buy-item" class="popup-group" hidden>
+          <div class="popup-box">
+            <div class="close-butt" onclick="closePopupPage();"></div>
+            <h1>Are you sure you want to buy this?</h1>
+            <div id="prompt-spot"></div>
+          </div>
+        </div>
       </div>
 
 

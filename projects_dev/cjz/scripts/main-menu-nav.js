@@ -99,9 +99,23 @@ function generateCampaignPage() {
 
 function updatePlayerMini() {
 
-    $('#profile-mini').html(`
-        <span style="font-size: 25px;">${player.username}</span><br>
-        ${emojiInsert('coin')} ${player.coins} Gems: ${player.gems}
-        `);
+    $('#profile-mini-bar').html(`[LVL ${player.level}] ${player.username}`);
+    $('#profile-mini-right-bar').html(`${emojiInsert('coin')} ${player.coins}`);
+
+};
+
+
+
+function openPopupPage(input) {
+
+    $('#popup-page').fadeIn(0);
+    $('.popup-group').fadeOut(0);
+    $(`#popup-${input}`).fadeIn(0);
+
+};
+function closePopupPage() {
+
+    $('#popup-page').fadeOut(0);
+    $('.popup-group').fadeOut(0);
 
 };

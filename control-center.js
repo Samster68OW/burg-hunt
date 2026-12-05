@@ -24,5 +24,5 @@ const activeHuntStatus = false;
 
 
 // Latest CPZ Version
-const latestVersion = `v1.2.1.1`;
+const latestVersion = `v1.2.1.2b`;
 const totalStamps = 209;

@@ -56,9 +56,9 @@ function setupStore() {
     // Loop through store and add stuff TODO
         let display = `<center>`
         for (var a=0; a<currentStoreOfferings.length; a++) {
-            display += `<div class='store-class' onclick='buyStoreItem(${a});'>${generateStoreItem(a)}</div>`;
+            display += `<div class='store-class' onclick='selectStoreItem(${a});'>${generateStoreItem(a)}</div>`;
             display += `${storeItemData[currentStoreOfferings[a].storeItemID].name}<br>
-                    ${currentStoreOfferings[a].coins} ${emojiInsert('coin')}`
+                ${currentStoreOfferings[a].coins} ${emojiInsert('coin')}`
         }
         display += `</center>`
         $('#store-section').html(display);
@@ -71,10 +71,22 @@ function setupStore() {
 
 
 
+function selectStoreItem(itemNum) {
+
+    $('#prompt-spot').html(`
+        <b>${storeItemData[currentStoreOfferings[itemNum].storeItemID].name}</b><br>
+        ${storeItemData[currentStoreOfferings[itemNum].storeItemID].desc}<br><br>
+        ${emojiInsert('coin')} ${currentStoreOfferings[itemNum].coins}<br><br>
+        <center>
+            ${generateStoreItem(itemNum)}<br>
+            <div class='popup-butt' onclick='buyStoreItem(${itemNum});'>Purchase</div>
+        </center>`);
+    openPopupPage('buy-item');
+
+}
 function buyStoreItem(itemNum) {
 
     // Check to make sure the player wants to open it.
-        if (confirm(`Are you sure you want to purchase a ${storeItemData[currentStoreOfferings[itemNum].storeItemID].name}?`) === false) {return}
         if (player.coins < currentStoreOfferings[itemNum].coins) {
             alert("You do not have enough coins to purchase this.");
             return

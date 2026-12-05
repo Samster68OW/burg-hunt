@@ -4,6 +4,7 @@
 
 let player = {
     username: "Samster68",
+    level: 22,
     coins: 200,
     gems: 0,
     obtainedCards: [],
