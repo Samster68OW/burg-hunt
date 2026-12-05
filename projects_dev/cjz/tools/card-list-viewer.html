@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Card List Viewer</title>
+
+    <!-- Internal Javascript -->
+        <script type="text/javascript" src="../data/card-data.js"></script>
+
+  </head>
+  <body>
+
+    <div id="output-spot"></div>
+    
+    <script src="https://code.jquery.com/jquery-1.12.4.min.js" integrity="sha384-nvAa0+6Qg9clwYCGGPpDQLVpLNn0fRaROjHqs13t4Ggj3Ez50XnGQqc/r8MhnRDZ" crossorigin="anonymous"></script>
+    <script type="text/javascript">
+
+
+
+$(document).ready(function(){
+    generateCardTable();
+});
+
+
+
+function generateCardTable() {
+    let display = `<table><tr><td>ID</td><td>Name</td><td>Type</td><td>Element</td><td>Rarity</td></tr>`;
+    for (var i=0; i<cardData.length; i++) {
+        display += `<tr>
+            <td>${cardData[i].id}</td><td>${cardData[i].displayName}</td><td>${cardData[i].type}</td><td>${cardData[i].element}</td><td>${cardData[i].rarity}</td>
+            </tr>`;
+    }
+    display += `</table>`;
+    $('#output-spot').html(display);
+};
+
+
+
+    </script>
+  </body>
+</html>

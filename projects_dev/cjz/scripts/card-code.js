@@ -20,7 +20,7 @@ function generateCard(cardNum, amountTag) {
                 "></div>
             <div class="card-frame">
                 <div class="card-element" style="background-image:url('images/card_detail/${cardData[cardNum].element}.png')"></div>
-                <div class="card-number">${cardData[cardNum].id.toString()}</div>
+                <div class="card-number">${cardData[cardNum].stat.energy.toString()}</div>
             </div>
             <div class="card-little-info">${findCardSet(cardNum)}</div>
             ${amountDiv}
