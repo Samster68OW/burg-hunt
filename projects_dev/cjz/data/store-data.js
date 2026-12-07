@@ -7,6 +7,7 @@ const storeItemData = [
         storeItemID: 0, imgSource: "bgs_booster_pack.png",
         name: "Featured Penguin Single", type: "booster",
         desc: "Contains 1 card from the Featured Penguins set.",
+        design: {bottom: "rgb(83, 20, 171)", top: "rgb(191, 0, 255)"},
         rolls: 1,
         outcomes: [
             {weight: 100, cardList: [1, 2, 3]}
@@ -16,6 +17,7 @@ const storeItemData = [
         storeItemID: 1, imgSource: "bgs_booster_pack.png",
         name: "Beginnings Booster Pack", type: "booster",
         desc: "Contains 5 cards from the Beginnings set.",
+        design: {bottom: "rgb(20, 20, 171)", top: "rgba(0, 212, 255, 1)"},
         rolls: 5,
         outcomes: [
             {weight: 50, cardList: [4, 5, 6, 7, 15, 16, 18, 19]},

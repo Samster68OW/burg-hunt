@@ -1,0 +1,78 @@
+// Card Collection
+
+
+
+function displayCardCollection() {
+
+    let display = ``;
+    let cardsCollected = [];
+
+    // Create set progress list
+        for (var a=0; a<setData.length; a++) {cardsCollected.push(0);}
+
+    for (var b=setData.length-1; b>-1; b--) {
+
+        display += `<div class='set-title'>${setData[b].name} <span id='set-progress-${b}'></span></div><table id='table-set-${b}' class='collection-table'>`;
+        let cardsShown = 0;
+        for (var a=0; a<setData[b].cardList.length; a++) {
+            if (cardsShown % 6 === 0) {display += `<tr>`;}
+
+            // Add Card
+                if (player.cardCollection[setData[b].cardList[a]] === 0) {
+                    if (setData[b].displayMissing === true) {
+                        display += `
+                        <td><div class='coll-card-div'>
+                            <div class="missing-card">
+                                <div><br>${cardsShown + 1}</div>
+                            </div>
+                        </div></td>
+                        `;
+                        cardsShown++;
+                    }
+                }
+                if (player.cardCollection[setData[b].cardList[a]] > 0) {
+                    display += `<td><div class='coll-card-div' onmouseenter='displayCollCard(${setData[b].cardList[a]});' onmouseleave='emptyCollCard();'>${generateCard(setData[b].cardList[a], true)}</div></td>`;
+                    cardsShown++;
+                    cardsCollected[b]++;
+                }
+
+            if (cardsShown % 6 === 0) {display += `</tr>`;}
+        }
+        if (cardsShown % 6 !== 0) {display += `</tr>`;}
+        display += `</table>`;
+
+    }
+    $('#card-collection-spot').html(display);
+
+    // Set Progress
+        for (var b=setData.length-1; b>-1; b--) {
+            if (setData[b].displayMissing === true) {
+                if (cardsCollected[b] === setData[b].cardList.length) $(`#set-progress-${b}`).html(`(COMPLETE)`);
+                else $(`#set-progress-${b}`).html(`(${cardsCollected[b]} / ${setData[b].cardList.length})`);
+            }
+            else if (setData[b].displayMissing === false && cardsCollected[b] === 0) {
+                $(`#table-set-${b}`).html('<tr><td style="color: black;">No cards have been collected for this set.</td></tr>');
+            }
+        }
+
+};
+
+
+
+function displayCollCard(num) {
+
+    $('#big-card-title').html(cardData[num].displayName);
+    $('#the-big-card').html(`<div style='left: 105px; position: absolute;'>${generateCard(num, true)}</div>`);
+    $('#card-flavor-text').html(`${cardData[num].flavorText}<br><i>Artist: ${cardData[num].artist}</i>`);
+
+};
+
+
+
+function emptyCollCard() {
+
+    $('#big-card-title').html(``);
+    $('#the-big-card').html(``);
+    $('#card-flavor-text').html(``);
+    
+};

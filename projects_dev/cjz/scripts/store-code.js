@@ -53,14 +53,13 @@ const monthNames = [
 // Setup Store
 function setupStore() {
 
-    // Loop through store and add stuff TODO
-        let display = `<center>`
+    // Loop through store and add stuff
+        let display = `<center><table><tr>`
         for (var a=0; a<currentStoreOfferings.length; a++) {
-            display += `<div class='store-class' onclick='selectStoreItem(${a});'>${generateStoreItem(a)}</div>`;
-            display += `${storeItemData[currentStoreOfferings[a].storeItemID].name}<br>
-                ${currentStoreOfferings[a].coins} ${emojiInsert('coin')}`
+            display += `<td class='store-class' onclick='selectStoreItem(${a});'>${generateStoreItem(a)}`;
+            display += `${currentStoreOfferings[a].coins} ${emojiInsert('coin')}</td>`;
         }
-        display += `</center>`
+        display += `</tr></table></center>`;
         $('#store-section').html(display);
 
 };
@@ -75,8 +74,8 @@ function selectStoreItem(itemNum) {
 
     $('#prompt-spot').html(`
         <b>${storeItemData[currentStoreOfferings[itemNum].storeItemID].name}</b><br>
-        ${storeItemData[currentStoreOfferings[itemNum].storeItemID].desc}<br><br>
-        ${emojiInsert('coin')} ${currentStoreOfferings[itemNum].coins}<br><br>
+        ${storeItemData[currentStoreOfferings[itemNum].storeItemID].desc}<br>
+        Price: ${emojiInsert('coin')} ${currentStoreOfferings[itemNum].coins}<br><br>
         <center>
             ${generateStoreItem(itemNum)}<br>
             <div class='popup-butt' onclick='buyStoreItem(${itemNum});'>Purchase</div>

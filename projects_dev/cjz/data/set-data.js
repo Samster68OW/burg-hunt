@@ -4,20 +4,17 @@
 
 const setData = [
     {
-        id: "PRO",
-        name: "Promo",
+        id: "PRO", name: "Promo",
         displayMissing: false,
         cardList: [0]
     },
     {
-        id: "FPS",
-        name: "Featured Penguins",
+        id: "FPS", name: "Featured Penguins",
         displayMissing: true,
         cardList: [1, 2, 3]
     },
     {
-        id: "BGS",
-        name: "Beginnings",
+        id: "BGS", name: "Beginnings",
         displayMissing: true,
         cardList: [
             4, 5, 6, 7, 15, 16, 18, 19,

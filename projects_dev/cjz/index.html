@@ -14,9 +14,11 @@
     <!-- Internal Javascript -->
       <!-- Scripts -->
         <script type="text/javascript" src="scripts/card-code.js"></script>
+        <script type="text/javascript" src="scripts/card-collection-code.js"></script>
         <script type="text/javascript" src="scripts/launch-game.js"></script>
         <script type="text/javascript" src="scripts/main-menu-nav.js"></script>
         <script type="text/javascript" src="scripts/player-loader.js"></script>
+        <script type="text/javascript" src="scripts/sound-engine.js"></script>
         <script type="text/javascript" src="scripts/start-battle.js"></script>
         <script type="text/javascript" src="scripts/store-code.js"></script>
       <!-- Data -->
@@ -43,7 +45,7 @@
         <br><br><br><br><br><br>
         <img src="images/menu/CJZ_logo.png" style="zoom: 0.5;">
         <br><br><br>
-        <button onclick="launchButton();">Launch Game</button>
+        <div class="popup-butt" style="margin:auto;" onclick="launchButton();">Launch Game</div>
         <br><br>
         Created by Samster68 and samuel.<br>
         <span id="version-spot"></span>
@@ -63,25 +65,27 @@
         </div>
         <div id="right-profile-mini">
           <div id="profile-mini-right-bar"></div>
+          <div id="credits-button" onclick="openPopupPage('credits');"></div>
           <div id="settings-button" onclick="openPopupPage('settings');"></div>
         </div>
 
         <!-- Home Page -->
         <div id="home-page" class="main-menu-page" hidden>
           <img id="home-page-logo" src="images/menu/CJZ_logo.png">
+          <div id="shop-button" onclick="loadMainMenuPage('store-page');">SHOP</div>
+          <div id="play-button" onclick="alert('Unavailable!');">PLAY</div>
+          <div id="social-button" onclick="alert('Unavailable!');">SOCIAL</div>
           <div id="home-page-deck" onclick="loadMainMenuPage('collection-page');">
-            <img src="images/menu/card_deck.png"><br>
-            Collection
+            <img src="images/menu/card_deck.png">
           </div>
           <div id="home-page-news" onclick="loadMainMenuPage('news-page');">
-            <img src="images/menu/news_icon.png"><br>
-            News
+            <img src="images/menu/news_icon.png">
           </div>
         </div>
 
         <!-- Card Collection Page -->
         <div id="collection-page" class="main-menu-page" hidden>
-          <h1 style="text-align:center;">Card Collection</h1>
+          <div style="text-shadow: 3px 3px black; font-size: 60px; text-align:center;">Card Collection</div>
           <table id="card-collection-big-table"><tr>
             <td id="card-collection-spot"></td>
             <td id="big-card-spot">
@@ -93,13 +97,15 @@
                 <tr><td id='card-flavor-text'></td></tr>
               </table>
             </td>
-          </tr></table>
+          </tr></table><br>
+          <div class="popup-butt" style="margin:auto;" onclick="loadMainMenuPage('home-page');">Back</div>
         </div>
 
         <!-- Store Page-->
         <div id="store-page" class="main-menu-page" hidden>
-          <h1 style="text-align:center;">Store</h1>
-          <div id="store-section"></div>
+          <h1 style="text-align:center;">Shop</h1>
+          <div id="store-section"></div><br><br>
+          <div class="popup-butt" style="margin:auto;" onclick="loadMainMenuPage('home-page');">Back</div>
         </div>
 
         <!-- News Page-->
@@ -113,7 +119,8 @@
               June of 2026 - Original idea is created.
 
             </div>
-          </div>
+          </div><br>
+          <div class="popup-butt" style="margin:auto; bottom: 100px;" onclick="loadMainMenuPage('home-page');">Back</div>
         </div>
 
         <!-- Play Game Screen -->
@@ -122,28 +129,9 @@
           <button onclick="playTestBattle();">Play Test Battle</button>
         </div>
 
-
-
-        <div id="settings-page" class="main-menu-page" hidden>
-          <!--TODO: Changelog-->
-        </div>
-        <div id="profile-page" class="main-menu-page" hidden>
-          <!--TODO: Profile card, achievements, and playercard (and customization)-->
-        </div>
-
         <div id="item-open-page" class="main-menu-page" hidden>
           <!--TODO: Show cards you earned!-->
         </div>
-
-        <center style="bottom: 0px; position: absolute; width: 100%;">
-          <table id="main-menu-table"><tr>
-            <td id="home-page-butt" onclick="loadMainMenuPage('home-page');">Home</td>
-            <td id="profile-page-butt" onclick="loadMainMenuPage('profile-page');">Profile</td>
-            <td id="play-page-butt" onclick="loadMainMenuPage('play-page');" style="font-size: 30px;">Play</td>
-            <td id="store-page-butt" onclick="loadMainMenuPage('store-page');">Store</td>
-            <td id="options-page-butt" onclick="loadMainMenuPage('options-page');">Options</td>
-          </tr></table>
-        </center>
 
       </div>
 
@@ -191,9 +179,30 @@
       <div id="popup-page" class="main-page" hidden>
         <div id="popup-settings" class="popup-group" hidden>
           <div class="popup-box">
-            <div class="close-butt" onclick="closePopupPage();"></div>
+            <img id="wuh-oh-img" src="images/menu/wuh_oh.png">
+            <div class="close-butt" onclick="closePopupPage(); updateSettings();"></div>
             <h1>Settings</h1>
-            No settings have been created yet.
+            Username:<br>
+            <input type="text" id="username-input-field" maxlength=12>
+          </div>
+        </div>
+        <div id="popup-credits" class="popup-group" hidden>
+          <div class="popup-box">
+            <div class="close-butt" onclick="closePopupPage();"></div>
+            <h1>Credits</h1>
+            <br>
+            <div>
+
+              <h2>Development Team</h2>
+              Created by Samster68 and samuel<br>
+              <br>
+
+              <h2>Special Thanks</h2>
+              Zero Nation and its fans<br>
+              The Club Penguin Zero Dev Team<br>
+              Our God, through whom all things are possible.
+
+            </div>
           </div>
         </div>
         <div id="popup-buy-item" class="popup-group" hidden>
@@ -214,11 +223,13 @@
 
 
 $(document).ready(function(){
+  loadGame();
   loadCardCollection();
   setupStore();
   $('#version-spot').html(gameVersion);
   loadPage('launch-screen');
   loadMainMenuPage('home-page');
+  updatePlayerMini();
 });
 function loadPage(pageName) {
   $('.main-page').fadeOut(0);

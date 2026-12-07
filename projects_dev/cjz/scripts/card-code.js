@@ -46,7 +46,7 @@ function findCardSet(cardNum) {
                 break;
             }
         }
-        if (setInfo !== false) {break;}
+        if (setInfo !== false) break;
     }
     return setInfo
 };
@@ -55,14 +55,16 @@ function findCardSet(cardNum) {
 
 function generateStoreItem(itemNum) {
 
+    let currentItem = currentStoreOfferings[itemNum].storeItemID;
+
     let display = `
         <table class='pack-table'>
             <tr>
-                <td class='pack-top-tab'></td>
+                <td class='pack-top-tab' style='background-color: ${storeItemData[currentItem].design.top}'></td>
             </tr>
             <tr>
-                <td class='pack-main-body'>
-                    ${storeItemData[itemNum].name}
+                <td class='pack-main-body' style='background: linear-gradient(0deg, ${storeItemData[currentItem].design.bottom} 90%, ${storeItemData[currentItem].design.top} 100%);'>
+                    <div style='padding: 10px;'>${storeItemData[currentItem].name}</div>
                 </td>
             </tr>
         </table>

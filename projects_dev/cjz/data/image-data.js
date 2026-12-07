@@ -25,8 +25,10 @@ const imageData = [
     // menu
     `menu/card_deck.png`,
     `menu/CJZ_logo.png`,
+    `menu/close.png`,
     `menu/game_icon.png`,
     'menu/news_icon.png',
+    'menu/wuh_oh.png',
 
     // store_item
     `store_item/bgs_booster_pack.png`

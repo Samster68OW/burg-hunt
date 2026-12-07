@@ -12,15 +12,6 @@ Card Layering
 
 
 
-@font-face {
-    font-family: 'Proxima_Nova'; /* Give your font a name */
-    src: url('fonts/FontsFree-Net-Proxima-Nova-Cond-Xbold.otf') format('opentype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-
-
 /* z-index: 1 */
 .card-main {
     background-image: url('../images/card_detail/card_background.png');
@@ -79,7 +70,6 @@ Card Layering
 }
 .card-number {
     color: white;
-    font-family: 'Proxima_Nova', 'serif';
     font-size: 60px;
     height: 60px;
     left: 21px;

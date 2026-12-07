@@ -6,6 +6,7 @@ function launchButton() {
 
     loadPage('loading-screen');
     loadImages();
+    loadSounds();
 
 };
 
@@ -41,6 +42,7 @@ function loadImages() {
                 if (totalImagesLoaded === imageCount) {
                     $('.main-page').fadeOut(0);
                     $('#main-menu').fadeIn(1500);
+                    playSound('Main Menu Music');
                 }
             });
         }
