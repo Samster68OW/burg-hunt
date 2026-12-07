@@ -291,7 +291,7 @@
     text-align: center;
 }
 .store-class {
-    border: 3px solid black;
+    border: 3px solid rgba(0, 0, 0, 0);
     border-radius: 10px;
     cursor: pointer;
     text-align: center;
@@ -300,6 +300,10 @@
 .store-class:hover {
     border: 3px solid yellow;
 }
+.store-single-card {
+    zoom: 0.5;
+}
+
 .slideCardUpClass {
     animation-duration: 0.3s;
     animation-name: slideCardUp;

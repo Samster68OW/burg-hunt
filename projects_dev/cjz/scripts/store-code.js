@@ -54,10 +54,10 @@ const monthNames = [
 function setupStore() {
 
     // Loop through store and add stuff
-        let display = `<center><table><tr>`
+        let display = `<center><table id='main-store-table'><tr>`
         for (var a=0; a<currentStoreOfferings.length; a++) {
             display += `<td class='store-class' onclick='selectStoreItem(${a});'>${generateStoreItem(a)}`;
-            display += `${currentStoreOfferings[a].coins} ${emojiInsert('coin')}</td>`;
+            display += `<span style='font-size: 30px;'>${emojiInsert('coin')} ${currentStoreOfferings[a].coins}</span></td>`;
         }
         display += `</tr></table></center>`;
         $('#store-section').html(display);
@@ -107,37 +107,44 @@ function openStoreItem(itemNum) {
 
     let item = storeItemData[itemNum];
 
-    // Get total weight
-        let totalWeight = 0;
-        for (var a=0; a<item.outcomes.length; a++) {
-            totalWeight += item.outcomes[a].weight;
-        }
-    
-    // Grab all the cards!
-        for (var b=0; b<item.rolls; b++) {
+    switch (item.type) {
 
-            // Pick category
-            let random = Math.random() * totalWeight;
-            for (var c=0; c<item.outcomes.length; c++) {
-                random -= item.outcomes[c].weight;
-                if (random <= 0) {
-
-                    // Pick card in category
-                    let chosenCard = Math.floor(Math.random()*item.outcomes[c].cardList.length);
-                    let newCard = item.outcomes[c].cardList[chosenCard];
-                    player.obtainedCards.push(newCard);
-                    output.push(newCard);
-                    break;
-
+        case "booster":
+            // Get total weight
+                let totalWeight = 0;
+                for (var a=0; a<item.outcomes.length; a++) {
+                    totalWeight += item.outcomes[a].weight;
                 }
-            }
+            // Grab all the cards!
+                for (var b=0; b<item.rolls; b++) {
+                    // Pick category
+                    let random = Math.random() * totalWeight;
+                    for (var c=0; c<item.outcomes.length; c++) {
+                        random -= item.outcomes[c].weight;
+                        if (random <= 0) {
+                            // Pick card in category
+                            let chosenCard = Math.floor(Math.random()*item.outcomes[c].cardList.length);
+                            let newCard = item.outcomes[c].cardList[chosenCard];
+                            player.obtainedCards.push(newCard);
+                            output.push(newCard);
+                            break;
+                        }
+                    }
+                }
+            break;
 
-        }
+        case "single":
+            player.obtainedCards.push(item.cardID);
+            output = [item.cardID];
+            break;
+
+    }
+
+    
 
     // Recalculate player's cards
         loadCardCollection();
-
-    return output
+        return output
 
 };
 
@@ -152,8 +159,8 @@ function revealStoreItem(itemNum, itemOutput) {
     let isNew = '';
     if (player.cardCollection[itemOutput[itemNum]] === 1) isNew = 'NEW!';
 
-    switch (storeItemData[itemNum].type) {
-        case 'booster':
+    //switch (storeItemData[itemNum].type) {
+        //case 'booster':
             $('#purchased-item-spot').html(generateStoreItem(itemNum));
             $('#purchased-item-spot').addClass('slideCardUpClass');
             //$('#item-drop-zone').html(`
@@ -161,8 +168,8 @@ function revealStoreItem(itemNum, itemOutput) {
                 //<div style='zoom: 0.6;'>${generateCard(itemOutput[0])}</div><br><br><br><br><br><br><br><br><br><br><br><br><br>
                 //${isNew}
                 //`);
-            break;
-    }
+            //break;
+    //}
 
 
     loadPage('opening-screen');

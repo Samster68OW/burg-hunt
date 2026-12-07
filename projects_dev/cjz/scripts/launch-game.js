@@ -40,6 +40,7 @@ function loadImages() {
             $(`#imageLoad${a} img`).load(function() {
                 totalImagesLoaded++;
                 if (totalImagesLoaded === imageCount) {
+                    loadMainMenuPage('home-page');
                     $('.main-page').fadeOut(0);
                     $('#main-menu').fadeIn(1500);
                     playSound('Main Menu Music');

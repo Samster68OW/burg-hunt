@@ -56,19 +56,33 @@ function findCardSet(cardNum) {
 function generateStoreItem(itemNum) {
 
     let currentItem = currentStoreOfferings[itemNum].storeItemID;
+    let display = ``;
+    switch (storeItemData[currentItem].type) {
+        
+        case 'booster':
+            display = `
+                <table class='pack-table'>
+                    <tr>
+                        <td class='pack-top-tab' style='background-color: ${storeItemData[currentItem].design.top}'></td>
+                    </tr>
+                    <tr>
+                        <td class='pack-main-body' style='background: linear-gradient(0deg, ${storeItemData[currentItem].design.bottom} 90%, ${storeItemData[currentItem].design.top} 100%);'>
+                            <div style='padding: 10px;'>${storeItemData[currentItem].name}</div>
+                        </td>
+                    </tr>
+                </table>
+            `;
+            break;
 
-    let display = `
-        <table class='pack-table'>
-            <tr>
-                <td class='pack-top-tab' style='background-color: ${storeItemData[currentItem].design.top}'></td>
-            </tr>
-            <tr>
-                <td class='pack-main-body' style='background: linear-gradient(0deg, ${storeItemData[currentItem].design.bottom} 90%, ${storeItemData[currentItem].design.top} 100%);'>
-                    <div style='padding: 10px;'>${storeItemData[currentItem].name}</div>
-                </td>
-            </tr>
-        </table>
-    `;
+        case 'single':
+            display = `
+                <div class='store-single-card'>
+                    ${generateCard(storeItemData[currentItem].cardID)}
+                </div>
+            `;
+            break;
+
+    }
     return display;
 
 };

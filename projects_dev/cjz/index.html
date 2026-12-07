@@ -110,7 +110,7 @@
 
         <!-- News Page-->
         <div id="news-page" class="main-menu-page" hidden>
-          <h1 style="text-align:center;">News</h1>
+          <h1 style="text-align:center;">Updates</h1>
           <div id="changelog-div">
             <div id="changelog-content-div">
               
@@ -140,7 +140,7 @@
       <div id="opening-screen" class="main-page" hidden>
         <center>
           <div id="purchased-item-spot" hidden></div>
-          <div id="item-drop-zone" hidden></div>
+          <div id="item-drop-zone" hidden></div><br><br><br><br><br><br><br>
           <div id="opening-choices">
             <button onclick="loadPage('main-menu'); loadMainMenuPage('collection-page');">View Collection</button><br><br>
             <button onclick="loadPage('main-menu'); loadMainMenuPage('store-page');">Back to Store</button>
@@ -228,7 +228,6 @@ $(document).ready(function(){
   setupStore();
   $('#version-spot').html(gameVersion);
   loadPage('launch-screen');
-  loadMainMenuPage('home-page');
   updatePlayerMini();
 });
 function loadPage(pageName) {

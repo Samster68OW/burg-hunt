@@ -21,7 +21,7 @@ Card Layering
     cursor: pointer;
     height: 500px;
     padding: 0px;
-    position: absolute;
+    position: relative;
     width: 350px;
     z-index: 1;
 }
