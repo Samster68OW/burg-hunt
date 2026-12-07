@@ -132,6 +132,7 @@
     cursor: pointer;
     font-size: 80px;
     left: 450px;
+    opacity: 0.5;
     padding: 10px;
     text-align: center;
     top: 350px;
@@ -166,6 +167,7 @@
     cursor: pointer;
     font-size: 40px;
     left: 800px;
+    opacity: 0.5;
     padding: 10px;
     text-align: center;
     top: 380px;

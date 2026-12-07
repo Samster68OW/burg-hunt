@@ -51,7 +51,7 @@ function displayCardCollection() {
                 else $(`#set-progress-${b}`).html(`(${cardsCollected[b]} / ${setData[b].cardList.length})`);
             }
             else if (setData[b].displayMissing === false && cardsCollected[b] === 0) {
-                $(`#table-set-${b}`).html('<tr><td style="color: black;">No cards have been collected for this set.</td></tr>');
+                $(`#table-set-${b}`).html('<tr><td style="color: black; line-height: 0.9;">No cards have been collected for this set.</td></tr>');
             }
         }
 
