@@ -125,7 +125,7 @@ function openStoreItem(itemNum) {
                             // Pick card in category
                             let chosenCard = Math.floor(Math.random()*item.outcomes[c].cardList.length);
                             let newCard = item.outcomes[c].cardList[chosenCard];
-                            player.obtainedCards.push(newCard);
+                            getCard(newCard);
                             output.push(newCard);
                             break;
                         }
@@ -134,7 +134,7 @@ function openStoreItem(itemNum) {
             break;
 
         case "single":
-            player.obtainedCards.push(item.cardID);
+            getCard(item.cardID);
             output = [item.cardID];
             break;
 
@@ -146,6 +146,12 @@ function openStoreItem(itemNum) {
         loadCardCollection();
         return output
 
+};
+
+
+
+function getCard(cardNum) {
+    player.obtainedCards.push(cardNum);
 };
 
 

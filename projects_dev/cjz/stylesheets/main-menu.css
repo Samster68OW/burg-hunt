@@ -267,8 +267,9 @@
     zoom: 0.8;
 }
 #card-flavor-text {
-    top: 490px;
+    top: 480px;
     font-size: 16px;
+    line-height: 1.2;
     padding: 20px;
     position: absolute;
     width: 400px;

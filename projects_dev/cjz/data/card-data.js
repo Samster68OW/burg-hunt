@@ -3,7 +3,7 @@
 
 
 const rarityData = [
-    "P", // Promo = 0
+    "S", // Promo = 0
     "C", // Common = 1
     "R", // Rare = 2
     "UR", // Ultra Rare = 3
@@ -19,7 +19,7 @@ const rarityData = [
 const cardData = [
     {
         id: 0, displayName: "Fret", type: "character", element: "Water", rarity: 0, artist: "Neflil",
-        background: {x: 0, y: 0, size: 350}, flavorText: `TODO`,
+        background: {x: 0, y: 20, size: 360}, flavorText: `You're not sure who or what this is, but Samster seems to care about him a lot. Owning this card means you are a close friend of his.`,
         stat: {energy: 1, hp: 0, attack: 0}
     },
     {
