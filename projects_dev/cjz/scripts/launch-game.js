@@ -26,6 +26,15 @@ function loadImages() {
             imageCount++;
         }
 
+    // Background Artwork
+        for (let a=0; a<backgroundData.length; a++) {
+            if (backgroundData[a].fileName !== 'none') {
+                newImageList.push(`images/background/${backgroundData[a].fileName}`);
+                display += `<span id="imageLoad${imageCount}"></span>`;
+                imageCount++;
+            }
+        }
+
     // Remaining images
         for (let a=0; a<imageData.length; a++) {
             newImageList.push(`images/${imageData[a]}`);

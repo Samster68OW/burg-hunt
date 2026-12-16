@@ -4,10 +4,6 @@
 
 const imageData = [
 
-
-    // background
-    `background/combined.png`,
-
     // card
     `card/card_p.png`,
 

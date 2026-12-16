@@ -152,6 +152,7 @@ function openStoreItem(itemNum) {
 
 function getCard(cardNum) {
     player.obtainedCards.push(cardNum);
+    loadCardCollection();
 };
 
 

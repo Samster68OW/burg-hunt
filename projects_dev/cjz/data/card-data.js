@@ -153,8 +153,8 @@ const cardData = [
         stat: {energy: 1, hp: 0, attack: 0}
     },
     {
-        id: 27, displayName: "Sensei", type: "character", element: "Shadow", rarity: 4, artist: "None",
-        background: {x: 0, y: 0, size: 350}, flavorText: `TODO`,
+        id: 27, displayName: "Sensei", type: "character", element: "Shadow", rarity: 4, artist: "SilverPetals",
+        background: {x: -65, y: 20, size: 480}, flavorText: `TODO`,
         stat: {energy: 1, hp: 0, attack: 0}
     },
     {

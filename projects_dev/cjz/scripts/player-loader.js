@@ -8,7 +8,8 @@ let player = {
     coins: 500,
     gems: 0,
     obtainedCards: [],
-    inbox: []
+    inbox: [],
+    background: 0
 };
 
 
@@ -17,6 +18,10 @@ function loadGame() {
     let dataRetrieval = localStorage.getItem('playerDataCJZ');
     if (dataRetrieval == null) {}
     else {player = JSON.parse(dataRetrieval);}
+
+    // TODO: remove this
+        if (player.background === 'undefined') player.background = 0;
+
 };
 function saveGame() {
     localStorage.setItem('playerDataCJZ', JSON.stringify(player));
@@ -30,7 +35,8 @@ function resetGame() {
         coins: 500,
         gems: 0,
         obtainedCards: [],
-        inbox: []
+        inbox: [],
+        background: 0
     };
 };
 
@@ -56,11 +62,29 @@ function updateSettings() {
     updatePlayerMini();
 
 };
+function toggleBackground() {
+
+    player.background++;
+    if (player.background >= backgroundData.length) player.background = 0;
+    updatePlayerMini();
+
+};
 function updatePlayerMini() {
 
-    $('#profile-mini-bar').html(`[LVL ${player.level}] ${player.username}`);
-    $('#profile-mini-right-bar').html(`${emojiInsert('coin')} ${player.coins}`);
-    document.getElementById('username-input-field').value = player.username;
+    // Update mini bars
+        $('#profile-mini-bar').html(`[LVL ${player.level}] ${player.username}`);
+        $('#profile-mini-right-bar').html(`${emojiInsert('coin')} ${player.coins}`);
+        document.getElementById('username-input-field').value = player.username;
+
+    // Update background
+        if (backgroundData[player.background].fileName === 'none') {
+            $('#main-menu').css('background',`radial-gradient(circle, #a20000 0%, #510000 100%)`);
+        }
+        else {
+            $('#main-menu').css('background-image',`url('images/background/${backgroundData[player.background].fileName}')`);
+            $('#main-menu').css('background-size',`100% 100%`);
+        }
+
     saveGame();
 
 };
