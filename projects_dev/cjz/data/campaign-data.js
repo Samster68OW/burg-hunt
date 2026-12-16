@@ -7,7 +7,7 @@ const campaignData = [
         name: "Tutorial 1",
         desc: "Welcome to [Card Game], padawan! We've set up some training dummies for you to fight before we give you your own cards. Play cards to reduce your opponent's health to zero to win the match.",
         player: {
-            health: 10,
+            health: 3,
             deck: [1,1,1,1,1,1,1,1,1,1]
         },
         opponent: {

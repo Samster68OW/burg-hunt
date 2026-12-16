@@ -43,6 +43,8 @@ function loadImages() {
                     loadMainMenuPage('home-page');
                     $('.main-page').fadeOut(0);
                     $('#main-menu').fadeIn(1500);
+                    $('#left-profile-mini').fadeIn(1500);
+                    $('#right-profile-mini').fadeIn(1500);
                     playSound('Main Menu Music');
                 }
             });

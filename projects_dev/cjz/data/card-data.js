@@ -163,3 +163,18 @@ const cardData = [
         stat: {energy: 1, hp: 0, attack: 0}
     }
 ];
+
+
+
+const cards = {
+
+    cardZero: {name: "the zeroeth one"},
+    cardOne: {name: "yeet"}
+
+};
+
+
+
+for (var i=0; i<cards.length; i++) {
+
+}

@@ -6,14 +6,21 @@ let battle = {};
 
 
 
+function playTestBattle() {
+
+    startBattle();
+
+};
+
+
+
 function startBattle() {
 
     // Shuffle decks
         //todo shuffling
 
     // Ready to go
-        startRound();
-        loadPage('battle-page');
+        startCampaignLevel(0);
 
 };
 function startCampaignLevel(level) {
@@ -39,7 +46,7 @@ function startCampaignLevel(level) {
 
     // Go!
         startRound();
-        loadPage('battle-page');
+        loadPage('battle-screen');
 
 };
 
@@ -70,14 +77,14 @@ function startRound() {
         }
 
     // Display stats
-        $('#player-health-spot').html(`Player: ${battle.player.health}`);
+        $('#player-health-spot').html(`${battle.player.name}: ${battle.player.health}`);
         $('#opponent-health-spot').html(`Opponent: ${battle.opponent.health}`);
         $('#card-statistics-spot').html(`Energy: ${battle.energy}`);
 
     // Display Player's cards
         let display = `<table id='player-card-table'><tr>`;
         for (var a=0; a<battle.player.hand.length; a++) {
-           display += `<td onclick='playCard(${a});' id='player-card-${a}'><div style='zoom:0.4;'>${generateCard(battle.player.hand[a])}</div></td>`;
+           display += `<td onclick='playCard(${a});' id='player-card-${a}'><div style='zoom:0.3;'>${generateCard(battle.player.hand[a])}</div></td>`;
         }
         display += `</tr></table>`;
         $('#player-cards-spot').html(display);
