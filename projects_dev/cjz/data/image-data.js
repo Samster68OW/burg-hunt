@@ -24,7 +24,6 @@ const imageData = [
     `menu/close.png`,
     `menu/game_icon.png`,
     'menu/news_icon.png',
-    'menu/wuh_oh.png',
 
     // store_item
     `store_item/bgs_booster_pack.png`
