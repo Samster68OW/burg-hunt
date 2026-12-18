@@ -21,22 +21,3 @@ function generateCampaignPage() {
 function emojiInsert(input) {
     return `<img height=14 src='images/emoji/${input}.png'>`;
 };
-
-
-
-// Popups
-function openPopupPage(input) {
-
-    $('#popup-page').fadeIn(0);
-    $('.popup-group').fadeOut(0);
-    $(`#popup-${input}`).fadeIn(0);
-    playSound('Click');
-
-};
-function closePopupPage() {
-
-    $('#popup-page').fadeOut(0);
-    $('.popup-group').fadeOut(0);
-    playSound('Click');
-
-};

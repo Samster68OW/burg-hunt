@@ -166,17 +166,16 @@ function revealStoreItem(itemNum, itemOutput) {
     let isNew = '';
     if (player.cardCollection[itemOutput[itemNum]] === 1) isNew = 'NEW!';
 
-    //switch (storeItemData[itemNum].type) {
-        //case 'booster':
-            $('#purchased-item-spot').html(generateStoreItem(itemNum));
-            $('#purchased-item-spot').addClass('slideCardUpClass');
-            //$('#item-drop-zone').html(`
-                //<h1>Cards Obtained:</h1><br>
-                //<div style='zoom: 0.6;'>${generateCard(itemOutput[0])}</div><br><br><br><br><br><br><br><br><br><br><br><br><br>
-                //${isNew}
-                //`);
-            //break;
-    //}
+    switch (storeItemData[itemNum].type) {
+        case 'booster':
+            $('#purchased-item-spot').html(`<span onclick="$('#purchased-item-spot').fadeOut(0); $('#item-drop-zone').fadeIn(0);">${generateStoreItem(itemNum)}</span>`);
+            $('#item-drop-zone').html(`
+                <h1>Cards Obtained:</h1><br>
+                <div style='zoom: 0.6;'>${generateCard(itemOutput[0])}</div><br><br><br><br><br><br><br>
+                ${isNew}
+                `);
+            break;
+    }
 
 
     loadPage('opening-screen');
