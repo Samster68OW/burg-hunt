@@ -25,6 +25,7 @@
       <div id='open-right' class="turn-page-button" onclick="turnRight();" hidden></div>
       <div id='hover-secret' class="turn-page-button" onmouseenter="revealSecret();" onmouseleave="hideSecret();" hidden></div>
       <div id='hover-secret-two' class="turn-page-button" onmouseenter="revealSecret();" onmouseleave="hideSecret();" hidden></div>
+      <div id='hover-secret-three' class="turn-page-button" onmouseenter="revealSecret();" onmouseleave="hideSecret();" hidden></div>
     </div>
     Click on the page corners to flip through the book.
 
@@ -55,7 +56,7 @@ function initialLoad() {
   let display = ``;
   for (let i=0; i<totalPages; i++) {
     display += `<img id='page_${i}_img' src='images/pages/page_${i}.png' style='display:none;'>`;
-    if (i >= 2 && i <= lastPageWithSecret | i === 19) display += `<img id='page_${i}s_img' src='images/pages/page_${i}s.png' style='display:none;'>`;
+    if (i >= 2 && i <= 19) display += `<img id='page_${i}s_img' src='images/pages/page_${i}s.png' style='display:none;'>`;
   }
   $('#page-display').html(display);
 };
@@ -71,6 +72,7 @@ function displayPage() {
     $('#open-right').fadeOut(0);
     $('#hover-secret').fadeOut(0);
     $('#hover-secret-two').fadeOut(0);
+    $('#hover-secret-three').fadeOut(0);
   // Adjust buttons
     if (yearbookPage === 0) {
       $('#turn-left').fadeOut(0);
@@ -80,6 +82,7 @@ function displayPage() {
     if (yearbookPage === totalPages-1) $('#turn-right').fadeOut(0);
     if (yearbookPage >= 2 && yearbookPage <= lastPageWithSecret) $('#hover-secret').fadeIn(0);
     if (yearbookPage === 19) $('#hover-secret-two').fadeIn(0);
+    if (yearbookPage === 18) $('#hover-secret-three').fadeIn(0);
 };
 function turnLeft() {
   $(`#page_${yearbookPage}_img`).fadeOut(0);
@@ -102,11 +105,13 @@ function turnRight() {
 function revealSecret() {
   $(`#page_${yearbookPage}_img`).fadeOut(0);
   $(`#page_${yearbookPage}s_img`).fadeIn(0);
+  $(`#page_${yearbookPage}s_img`).css('box-shadow','0px 0px 15px 10px yellow');
   playSound("Secret Found");
 };
 function hideSecret() {
   $(`#page_${yearbookPage}_img`).fadeIn(0);
   $(`#page_${yearbookPage}s_img`).fadeOut(0);
+  $(`#page_${yearbookPage}s_img`).css('box-shadow','none');
 };
 
 
