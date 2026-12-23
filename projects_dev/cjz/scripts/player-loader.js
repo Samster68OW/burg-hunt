@@ -8,7 +8,7 @@ let player = {
     coins: 500,
     gems: 0,
     obtainedCards: [],
-    inbox: [],
+    mailbox: [],
     background: 0
 };
 
@@ -35,7 +35,7 @@ function resetGame() {
         coins: 500,
         gems: 0,
         obtainedCards: [],
-        inbox: [],
+        mailbox: [],
         background: 0
     };
 };
